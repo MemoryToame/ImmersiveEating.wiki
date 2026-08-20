@@ -1,8 +1,8 @@
-# 自定义材质包
+# Custom Resource Pack
 
-Kaleidoscope ImmersiveEating 会从资源包中读取模型、动画、定义、音频和材质。一个最小的示例包位于仓库根目录的 [`example_resourcepack`](../example_resourcepack) 文件夹。
+Kaleidoscope ImmersiveEating loads models, animations, definitions, sounds, and textures from resource packs. A minimal example pack is available in the [`example_resourcepack`](https://github.com/MemoryToame/ImmersiveEating/tree/main/example_resourcepack) directory of the main repository.
 
-## 目录结构
+## Directory Structure
 
 ```text
 example_resourcepack/
@@ -23,19 +23,19 @@ example_resourcepack/
                 └── example_item.png
 ```
 
-这五个目录是必须的：
+The following five directories are required:
 
-- `animations`：GeckoLib 动画文件。
-- `definitions`：物品 ID、隐藏 bone 和声音映射。
-- `geo`：GeckoLib 模型文件。
-- `sounds`：音频文件。
-- `textures`：材质目录。当前模组读取物品材质的路径是 `textures/item`。
+- `animations`: GeckoLib animation files.
+- `definitions`: Item IDs, hidden bones, and sound mappings.
+- `geo`: GeckoLib model files.
+- `sounds`: Audio files.
+- `textures`: Texture files. The mod currently reads item textures from `textures/item`.
 
-`pack.meta` 不是 Minecraft 资源包元数据文件。正确文件名是 `pack.mcmeta`。
+The resource pack metadata file is `pack.mcmeta`.
 
-## 文件命名
+## File Naming
 
-定义、模型、动画和材质需要共用同一个前缀。例如：
+The definition, model, animation, and texture files must share the same base name. For example:
 
 ```text
 definitions/example_item.json
@@ -44,21 +44,21 @@ animations/example_item.animation.json
 textures/item/example_item.png
 ```
 
-`.geo.json` 和 `.animation.json` 是特殊后缀，不需要把完整文件名互相复制，但它们的前缀 `example_item` 必须一致。
+`.geo.json` and `.animation.json` are special suffixes. The complete filenames do not need to match each other, but their base name, `example_item`, must be the same.
 
-音频文件名由声音 ID 的路径决定：
+The sound filename is determined by the sound ID path:
 
 ```text
 sounds/example_eating.ogg
 ```
 
-对应定义中的：
+It corresponds to the following entry in the definition:
 
 ```json
 "eating": "food:example_eating"
 ```
 
-这里的 `eating` 必须与动画文件中的声音关键帧名称一致：
+The key `eating` must match the sound keyframe name in the animation file:
 
 ```json
 "sound_effects": {
@@ -68,9 +68,9 @@ sounds/example_eating.ogg
 }
 ```
 
-## definitions 配置
+## Definition Configuration
 
-完整格式如下：
+The complete format is:
 
 ```json
 {
@@ -86,23 +86,23 @@ sounds/example_eating.ogg
 
 ### `item`
 
-要替换渲染的物品注册 ID，格式为：
+The registry ID of the item whose rendering should be replaced:
 
 ```text
-命名空间:物品路径
+namespace:item_path
 ```
 
-示例中的 `modid:example_item` 只是占位符，必须改成实际存在的物品 ID。物品路径建议全部使用小写字母、数字和下划线。
+`modid:example_item` is only a placeholder and must be replaced with the ID of an actual item. Item paths should use lowercase letters, numbers, and underscores.
 
 ### `invisible`
 
-列出待机阶段需要隐藏的 bone 名称。示例中的 `kuaizi` 必须存在于 `example_item.geo.json` 的 bones 中；如果 bone 不存在，配置不会达到预期效果。
+Lists the bone names that should be hidden while the item is idle. The example bone must exist in the `bones` section of `example_item.geo.json`; otherwise, the configuration will not work as expected.
 
-隐藏某个父 bone 时，它的子 bone 也会一起隐藏。进食动画播放期间，模组会恢复这些模型部分。
+Hiding a parent bone also hides all of its child bones. The mod restores these model parts while the eating animation is playing.
 
 ### `sounds`
 
-将动画中的声音关键帧名称映射到声音事件：
+Maps animation sound keyframe names to sound events:
 
 ```json
 "sounds": {
@@ -110,11 +110,11 @@ sounds/example_eating.ogg
 }
 ```
 
-左侧 `eating` 对应动画中的 `effect`，右侧 `food:example_eating` 对应 `assets/food/sounds/example_eating.ogg`。
+The left-hand key, `eating`, must match the animation keyframe's `effect`. The right-hand value, `food:example_eating`, refers to `assets/food/sounds/example_eating.ogg`.
 
-## 动画要求
+## Animation Requirements
 
-动画文件中必须存在名为 `eat` 的动画：
+The animation file must contain an animation named `eat`:
 
 ```json
 {
@@ -124,7 +124,7 @@ sounds/example_eating.ogg
 }
 ```
 
-动画时间线末尾需要加入 `finished` 指令：
+Add a `finished` command to the end of the animation timeline:
 
 ```json
 "timeline": {
@@ -132,14 +132,14 @@ sounds/example_eating.ogg
 }
 ```
 
-没有这个指令时，模组无法正常执行进食动画结束后的收尾逻辑。
+Without this command, the mod cannot properly run the cleanup logic after the eating animation ends.
 
-## 使用示例包
+## Using the Example Pack
 
-1. 将 `example_resourcepack` 文件夹复制到 Minecraft 的 `resourcepacks` 目录，或压缩成 ZIP 后放入该目录。
-2. 打开 `assets/food/definitions/example_item.json`。
-3. 把 `modid:example_item` 替换成真实的物品 ID。
-4. 确认模型中的 bone 名称与 `invisible` 配置一致。
-5. 在游戏资源包列表中启用资源包。
+1. Copy the `example_resourcepack` directory to Minecraft's `resourcepacks` directory, or compress it into a ZIP file and place it there.
+2. Open `assets/food/definitions/example_item.json`.
+3. Replace `modid:example_item` with the ID of a real item.
+4. Make sure the bone names in the model match the `invisible` configuration.
+5. Enable the resource pack in Minecraft's resource pack menu.
 
-示例包中的模型、动画、材质和音频是用于演示结构的占位资源；真正制作内容时，可以直接替换这些文件，但需要保留对应的命名规则。
+The model, animation, texture, and sound in the example pack are placeholders for demonstrating the required structure. You can replace them with your own files while keeping the naming rules.
